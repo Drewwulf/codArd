@@ -1,0 +1,149 @@
+﻿@model codArd.Models.ViewModels.RegisterViewModel
+@{
+    ViewData["Title"] = "Register";
+}
+
+<style>
+    .auth-container {
+        min-height: 80vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .auth-card {
+        width: 100%;
+        max-width: 420px;
+        background: #fff;
+        padding: 35px;
+        border-radius: 16px;
+        box-shadow: 0 10px 35px rgba(0,0,0,0.1);
+    }
+
+        .auth-card h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+
+    .auth-input {
+        width: 100%;
+        padding: 12px;
+        margin-top: 6px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        outline: none;
+        box-sizing: border-box;
+    }
+
+        .auth-input:focus {
+            border-color: #6366f1;
+        }
+
+    .auth-btn {
+        width: 100%;
+        padding: 12px;
+        margin-top: 20px;
+        background: #6366f1;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+    }
+
+        .auth-btn:hover {
+            background: #4f46e5;
+        }
+
+    .auth-link {
+        text-align: center;
+        margin-top: 20px;
+    }
+
+    .auth-error {
+        color: #dc2626;
+        font-size: 14px;
+    }
+
+    .validation-summary-errors {
+        color: #dc2626;
+        font-size: 14px;
+    }
+</style>
+
+<div class="auth-container">
+    <div class="auth-card">
+
+        <h2>Create account</h2>
+
+        <form asp-controller="Account" asp-action="Register" method="post">
+
+            <div asp-validation-summary="ModelOnly"
+                 class="auth-error"></div>
+
+            <div class="mb-3">
+                <label asp-for="Email">Email</label>
+
+                <input asp-for="Email"
+                       class="auth-input"
+                       placeholder="example@gmail.com" />
+
+                <span asp-validation-for="Email"
+                      class="auth-error"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Password">Password</label>
+
+                <input asp-for="Password"
+                       class="auth-input"
+                       placeholder="Password" />
+
+                <span asp-validation-for="Password"
+                      class="auth-error"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="ConfirmPassword">
+                    Confirm password
+                </label>
+
+                <input asp-for="ConfirmPassword"
+                       class="auth-input"
+                       placeholder="Repeat password" />
+
+                <span asp-validation-for="ConfirmPassword"
+                      class="auth-error"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Role">Role</label>
+
+                <select asp-for="Role" class="auth-input">
+                    <option value="Student">Студент</option>
+                    <option value="Teacher">Вчитель</option>
+                </select>
+
+                <span asp-validation-for="Role" class="auth-error"></span>
+            </div>
+
+            <button type="submit" class="auth-btn">
+                Register
+            </button>
+
+        </form>
+
+        <div class="auth-link">
+            Already have an account?
+            <a asp-controller="Account" asp-action="Login">
+                Login
+            </a>
+        </div>
+
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

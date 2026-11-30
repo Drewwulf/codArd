@@ -1,5 +1,6 @@
 ﻿using codArd.Models;
 using codArd.Models.ViewModels;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace codArd.Controllers
@@ -11,6 +12,7 @@ namespace codArd.Controllers
         {
             _context = context;
         }
+        [Authorize(Roles = "Teacher")]
         public IActionResult Index()
         {
             var tasks = _context.Tasks.Where(t => t.IsDeleted == false).ToList();
@@ -24,6 +26,7 @@ namespace codArd.Controllers
             
             return View(model);
         }
+
         public IActionResult AddTask(string TaskName, string TaskDescription, int TopicId)
         {
             var task1 = new codArd.Models.Task() { TaskName = TaskName, Description = TaskDescription,topicId = TopicId};
