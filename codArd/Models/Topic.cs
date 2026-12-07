@@ -9,6 +9,7 @@
         public bool IsDeleted { get; set; } = false;
         public List<Theory> theories { get; set; }
 
+        public List<codArd.Models.Task> Tasks { get; set; }
     }
 
    

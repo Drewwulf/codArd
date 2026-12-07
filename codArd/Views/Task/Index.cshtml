@@ -1,24 +1,25 @@
-﻿@model List<codArd.Models.Task>
+﻿@model codArd.Models.ViewModels.TaskViewModel
 @{
 }
 
-<section>
+<section class="formInput">
 
 <form asp-controller="Task" asp-action="AddTask">
-    <input name="TaskName" />
-    <input name="TaskDescription"/>
-    <input type="submit" />
-
+    <input name="TaskName" placeholder="назва задачі" required />
+    <input name="TaskDescription" placeholder="опис задачі" required/>
+        <select name="TopicId">
+            @foreach (var item in Model.topicViewModel)
+            {
+                <option value="@item.Id">@item.Name</option>
+            }
+        </select>
+    <input type="submit" class="submit" value="Створити" />
+       
 </form>
-    <select>
-    <option value="value1"></option>
-    <option value="value2"></option>
-        <option value="value3"></option>
-        <option value="value4"></option>
-    </select>
+    
 </section>
 <section>
-    @foreach(var item in Model)
+    @foreach(var item in Model.tasksViewModel)
     {
         <div>
         <h2>@item.TaskName</h2>

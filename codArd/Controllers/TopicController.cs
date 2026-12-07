@@ -1,10 +1,12 @@
 ﻿using codArd.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Runtime.InteropServices;
 using System.Security.Cryptography.X509Certificates;
 
 namespace codArd.Controllers
 {
+    [Authorize]
     public class TopicController :Controller
     {
         private ApplicationDbContext _context;
