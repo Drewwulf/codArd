@@ -1,0 +1,7 @@
+﻿@model Theory
+<form asp-controller="Theory" asp-action="ElementsEdits">
+    <input name="name" value="@Model.Heading"/>
+    <textarea name="ContentOne"> @Model.ContentOne</textarea>
+    <input type="hidden" name="id" value="@Model.Id" />
+    <input type="submit"/>
+</form>

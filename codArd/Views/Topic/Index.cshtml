@@ -19,7 +19,8 @@
                 @item.Description
             </p>
             <a class="btn-danger btn" asp-controller="Topic" asp-action="DeleteTopic" asp-route-id="@item.Id">Delet</a>
-            <a class="btn-secondary" asp-controller="Topic" asp-action="Change" asp-route-id="@item.Id">Change</a>
+            <a class="btn-secondary" asp-controller="Topic" asp-action="Change" asp-route-id="@item.Id">Edit</a>
+            <a class="btn-secondary" asp-controller="Theory" asp-action="Index" asp-route-id="@item.Id">Next</a>
         </div>
     }
 </section>
