@@ -1,0 +1,17 @@
+﻿@model codArd.Models.ViewModels.TopicToStudentViewModel
+<form>
+    <select >
+        @foreach(var Topic in Model.Topics)
+            {
+                <option >@Topic.Name</option>
+            }
+
+    </select>
+    <select>
+            @foreach(var u in Model.ApplicationUsers)
+            {
+                <option>@u.Email</option>
+
+            }
+        </select>
+</form>
