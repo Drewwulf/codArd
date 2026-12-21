@@ -78,10 +78,33 @@ body {
         border:0;
         width:90%;
         padding:10px 30px;
+        transition:0.3s
 
     }
 .submit {
     background-color: rgb(0,169,157);
     color:white;
     font-weight:700
+}
+.dropMenu{
+    border-radius:8px;
+    width: 90%;
+    border:0;
+    padding:10px 30px;
+    transition:0.3s
+}
+    .dropMenu:hover {
+        background-color: #edecec;
+        cursor:pointer
+    }
+.formInput input:hover {
+    background-color: #edecec;
+    cursor: pointer
+}
+.taskDiv {
+    background-color: rgba(0, 0, 0, 0.125);
+    margin-top:20px;
+    padding:15px;
+    border-radius:10px;
+    text-align:center;
 }

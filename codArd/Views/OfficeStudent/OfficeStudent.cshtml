@@ -1,0 +1,20 @@
+﻿@model codArd.Models.ViewModels.OfficeStudentViewModel
+
+<section >
+	@foreach(var item in Model.ts)
+	{
+	<div>
+	
+		
+	</div>
+	@foreach(var task in item.topic.Tasks){
+	<div>
+		<h2>@task.TaskName</h2>
+		
+	</div>
+}
+	}
+	
+	
+	
+</section>
