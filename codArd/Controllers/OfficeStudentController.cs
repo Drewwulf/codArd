@@ -1,4 +1,5 @@
-﻿using codArd.Models.ViewModels;
+﻿using codArd.Models;
+using codArd.Models.ViewModels;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -94,6 +95,15 @@ namespace codArd.Controllers
             {
                 return View();
             }
+        }
+        public async Task<IActionResult> Task(int Id)
+        {
+            var tasks = new TaskViewModel(
+                )
+            {
+                tasksViewModel = await _context.Tasks.Where(x =>  x.topicId == Id).ToListAsync()
+            };
+            return View("TaskPerTopic",tasks);
         }
     }
 }
