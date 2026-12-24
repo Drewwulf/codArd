@@ -12,7 +12,7 @@ namespace codArd.Controllers
         {
             _context = context;
         }
-        [Authorize(Roles = "Teacher")]
+        [Authorize(Roles = "Teacher, Admin")]
         public IActionResult Index()
         {
             var tasks = _context.Tasks.Where(t => t.IsDeleted == false).ToList();

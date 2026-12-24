@@ -1,6 +1,7 @@
-﻿using Microsoft.AspNetCore.Identity;
+﻿using codArd.Models.ViewModels;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using codArd.Models.ViewModels;
 
 namespace codArd.Controllers;
 
@@ -8,7 +9,7 @@ public class AccountController : Controller
 {
     private readonly UserManager<ApplicationUser> _userManager;
     private readonly SignInManager<ApplicationUser> _signInManager;
-
+    
     public AccountController(
         UserManager<ApplicationUser> userManager,
         SignInManager<ApplicationUser> signInManager)
@@ -18,6 +19,8 @@ public class AccountController : Controller
     }
 
     [HttpGet]
+    [Authorize(Roles = "Teacher, Admin")]
+
     public IActionResult Register()
     {
         return View();
@@ -25,6 +28,8 @@ public class AccountController : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
+    [Authorize(Roles = "Teacher, Admin")]
+
     public async Task<IActionResult> Register(RegisterViewModel model)
     {
         // Публічна реєстрація не дозволяє створювати Admin

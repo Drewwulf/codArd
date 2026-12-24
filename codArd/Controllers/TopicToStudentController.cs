@@ -1,12 +1,14 @@
 ﻿
 using codArd.Models;
 using codArd.Models.ViewModels;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore.Diagnostics;
 
 namespace codArd.Controllers
 {
+    [Authorize(Roles = "Teacher, Admin")]
 
     public class TopicToStudentController : Controller
     {
@@ -15,6 +17,7 @@ namespace codArd.Controllers
         {
             _context = context;
         }
+
         // GET: TopicToStudentController
         public ActionResult testing()
         {
