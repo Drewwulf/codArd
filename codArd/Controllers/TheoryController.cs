@@ -1,21 +1,27 @@
 ﻿using codArd.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace codArd.Controllers
-{
+{      [Authorize(Roles = "Teacher, Admin")]
     public class TheoryController:Controller
     {
         private ApplicationDbContext _context;
+
         public TheoryController(ApplicationDbContext contex)
         {
             _context = contex;
         }
+  
+
         public IActionResult Index(int Id)
         {
             var FindId = _context.Topics.Where(x=>x.IsDeleted ==false&&x.Id==Id).Include(x=>x.theories).FirstOrDefault();
             return View(FindId);
         }
+
+
         public IActionResult Text(string Heading, string ContentOne, int TopicsId)
         {
             var Theory = new Theory()

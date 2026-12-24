@@ -6,7 +6,8 @@ using System.Security.Cryptography.X509Certificates;
 
 namespace codArd.Controllers
 {
-    [Authorize]
+    [Authorize(Roles = "Teacher, Admin")]
+
     public class TopicController :Controller
     {
         private ApplicationDbContext _context;
@@ -14,6 +15,7 @@ namespace codArd.Controllers
         {
             _context = contex;
         }
+
         public IActionResult Index()
         {
             var Topics = _context.Topics.Where(OneTopic => OneTopic.IsDeleted == false).ToList();
