@@ -101,7 +101,8 @@ namespace codArd.Controllers
             var tasks = new TaskViewModel(
                 )
             {
-                tasksViewModel = await _context.Tasks.Where(x =>  x.topicId == Id).ToListAsync()
+                tasksViewModel = await _context.Tasks.Where(x =>  x.topicId == Id).ToListAsync(),
+                theories = await _context.Theories.Where(x => x.topicId == Id).ToListAsync()
             };
             return View("TaskPerTopic",tasks);
         }

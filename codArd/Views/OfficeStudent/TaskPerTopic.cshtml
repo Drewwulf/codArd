@@ -1,5 +1,14 @@
 @model codArd.Models.ViewModels.TaskViewModel
+
+<seciton>
+
+@foreach (var item in Model.theories){
+<h1>@item.Heading</h1>
+<p>@item.ContentOne</p>
+}
+</section>
 <section>
+
 @foreach(var item in Model.tasksViewModel){
 
 <div style="background-color:red">
