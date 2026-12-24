@@ -1,0 +1,38 @@
+﻿@model Topic
+
+
+    <div>
+<h2>
+    @Model.Name
+</h2>
+<p>
+        @Model.Description
+</p>
+    </div>
+
+<form asp-controller="Theory" asp-action="Text">
+    <input name="Heading" required/>
+    <textarea name="ContentOne" required>
+
+    </textarea>
+
+    <input type="hidden" value="@Model.Id" name="TopicsId"/>
+    <input type="submit" />
+
+</form>
+<section>
+    @foreach(var item in Model.theories)
+    {
+        if (@item.isDeleted == false)
+        {
+            <h2>
+                @item.Heading
+            </h2>
+            <p>
+                @item.ContentOne
+            </p>
+            <a class="btn-danger btn" asp-controller="Theory" asp-action="ForDelet" asp-route-id="@item.Id">Delete</a>
+            <a class="btn-secondary" asp-controller="Theory" asp-action="Edits" asp-route-id="@item.Id">Edit</a>
+        }
+    }
+</section>
