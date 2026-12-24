@@ -1,0 +1,15 @@
+﻿@model codArd.Models.ViewModels.OfficeStudentViewModel
+
+<section >
+	@foreach(var item in Model.ts)
+	{
+	<div>
+		<a asp-controller="OfficeStudent" asp-action="Task" asp-route-Id="@item.topic.Id">@item.topic.Name</a>	
+		
+	</div>
+
+	}
+	
+	
+	
+</section>

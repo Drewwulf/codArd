@@ -14,4 +14,6 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
     public DbSet<Theory> Theories { get; set; }
 
     public DbSet<codArd.Models.Task> Tasks { get; set; }
+    public DbSet<TaskToStudent> TaskToStudents { get; set; }
+    public DbSet<TopicToStudent> TopicToStudents { get; set; }
 }

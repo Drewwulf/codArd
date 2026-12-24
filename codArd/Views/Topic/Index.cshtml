@@ -2,16 +2,16 @@
 
 @{
 }
-<section>
+<section class="formInput">
 <form asp-controller="Topic" asp-action="AddTopic"><input name="TopicName" required/>
         <input name="TopicDescription" required />
-    <input type="submit">
+        <input type="submit" class="submit">
 </form>
 </section>
-<section>
+<section >
     @foreach(var item in Model)
     {
-        <div>
+        <div class="taskDiv">
             <h2>
                 @item.Name
             </h2>

@@ -7,7 +7,7 @@
 <form asp-controller="Task" asp-action="AddTask">
     <input name="TaskName" placeholder="назва задачі" required />
     <input name="TaskDescription" placeholder="опис задачі" required/>
-        <select name="TopicId">
+        <select class ="dropMenu" name="TopicId">
             @foreach (var item in Model.topicViewModel)
             {
                 <option value="@item.Id">@item.Name</option>
@@ -21,12 +21,12 @@
 <section>
     @foreach(var item in Model.tasksViewModel)
     {
-        <div>
+        <div class="taskDiv">
         <h2>@item.TaskName</h2>
         <p>@item.Description</p>
         <a class="btn btn-danger" asp-controller="Task" asp-action="DeleteTask" asp-route-id="@item.Id">Delete?</a>
-        <a class="btn btn-secondary" asp-controller="Task" asp-action="Edit" asp-route-id="@item.Id">Edit</a>     
-    </div>
+            <a class="btn btn-dark" asp-controller="Task" asp-action="Edit" asp-route-id="@item.Id">Edit</a>
+        </div>
 
     }
 

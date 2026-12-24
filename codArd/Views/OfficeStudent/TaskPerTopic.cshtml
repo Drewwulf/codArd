@@ -1,0 +1,11 @@
+@model codArd.Models.ViewModels.TaskViewModel
+<section>
+@foreach(var item in Model.tasksViewModel){
+
+<div style="background-color:red">
+	<p>@item.TaskName</p>
+		<p>@item.Description</p>
+		<button class="btn btn-secondary">Перейти до виконання</button>
+		</div><br>
+}
+</section>

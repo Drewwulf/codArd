@@ -1,0 +1,23 @@
+﻿@model codArd.Models.ViewModels.TopicToStudentViewModel
+
+<section class="formInput">
+    <form asp-controller="TopicToStudent" asp-action="Add">
+        <select asp-for="@Model.topicId" class="dropMenu">
+            @foreach (var Topic in Model.Topics)
+            {
+                <option value="@Topic.Id">@Topic.Name</option>
+            }
+
+        </select >
+        <select asp-for ="@Model.userId"="dropMenu">
+            @foreach (var u in Model.ApplicationUsers)
+            {
+                <option value="@u.Id">@u.Email</option>
+
+            }
+        </select>
+        <input type="submit" value="Додати"/>
+    </form>
+
+
+</section>
