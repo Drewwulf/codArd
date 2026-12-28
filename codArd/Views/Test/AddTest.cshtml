@@ -1,0 +1,30 @@
+﻿@model codArd.Models.ViewModels.TestViewModel1
+@{
+}
+
+
+	<section class="formInput">
+
+<form asp-controller="Test" asp-action="ReturnTest">
+    <input name="TestName" placeholder="назва тесту" required />
+    <input name="TestDescription" placeholder="опис тесту" required/>
+        <select name="TopicId">
+            @foreach (var item in Model.topics)
+            {
+                <option value="@item.Id">@item.Name</option>
+            }
+        </select>
+    <input type="submit" class="submit" value="Створити" />
+       
+</form>
+    
+</section>
+<section>
+@foreach (var element in Model.tests)
+{
+<div>@element.testName<br>@element.testDescription</div>
+ <a class="btn btn-danger" asp-controller="Test" asp-action="DeleteTest" asp-route-id="@element.Id">Delete?</a>
+        <a class="btn btn-secondary" asp-controller="Test" asp-action="ChangeTest" asp-route-id="@element.Id">Edit</a>     
+        <a class="btn btn-info" asp-controller="Test" asp-action="" asp-route-id="@element.Id">Next</a>
+}
+</section>

@@ -1,0 +1,21 @@
+﻿@model codArd.Models.ViewModels.TestViewModel1
+
+<form asp-controller="Test" asp-action="Change" method="post">
+    <input type="hidden" asp-for="oneTest.Id" />
+    
+    <input asp-for="oneTest.testName" required />
+    <textarea asp-for="oneTest.testDescription" required></textarea>
+    
+    <!-- Якщо TopicId є властивістю у oneTest, краще використати asp-for="oneTest.TopicId" -->
+    <select asp-for="oneTest.TopicId">
+        @foreach (var item in Model.topics)
+        {
+            <!-- Додаємо перевірку selected, щоб при редагуванні одразу обралась поточна тема -->
+            <option value="@item.Id" selected="@(item.Id == Model.oneTest.TopicId)">
+                @item.Name
+            </option>
+        }
+    </select>
+    
+    <button type="submit">Зберегти</button>
+</form>

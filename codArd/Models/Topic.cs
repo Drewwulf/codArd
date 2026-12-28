@@ -10,6 +10,7 @@
         public List<Theory> theories { get; set; }
 
         public List<codArd.Models.Task> Tasks { get; set; }
+        public List<Test> tests { get; set; }
     }
 
    
