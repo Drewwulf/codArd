@@ -1,0 +1,42 @@
+@model codArd.Models.ViewModels.StudyGroupViewModel
+
+<section class="study-container">
+
+	<form asp-controller="StudyGroups" asp-action="AddStudyGroup"
+          method="post" class="study-form">
+
+		<input asp-for="Name" placeholder="Назва групи" />
+		<input asp-for="GroupDesc" placeholder="Опис групи" />
+
+		<label class="study-checkbox">
+			<input type="checkbox" asp-for="IsIndividual" />
+			Індивідуальна група
+		</label>
+
+		<button type="submit">Додати групу</button>
+	</form>
+
+	<div class="study-grid">
+
+		@foreach (var group in Model.StudyGroups)
+		{
+		<div class="study-card">
+
+			<h2 class="study-title">@group.Name</h2>
+
+			<div class="study-info">
+				<h3 class="study-description">
+					@group.GroupDescription
+				</h3>
+
+				<p class="study-type @(group.IsIndividual ? "study-yes" : "study-no")">
+					@(group.IsIndividual ? "Індивідуальна" : "Групова")
+				</p>
+			</div>
+
+		</div>
+		}
+
+	</div>
+
+</section>
