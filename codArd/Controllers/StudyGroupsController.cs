@@ -20,9 +20,17 @@ namespace codArd.Controllers
         public IActionResult StudyGroup()
         {
 
-            return View();
+            var groups = _context.StudyGroups.ToList();
+            var model2 = new StudyGroupViewModel
+            {
+                StudyGroups = _context.StudyGroups.ToList()
+            };
+
+            return View(model2);
         }
-        public IActionResult AddStudyGroup(StudyGroupViewModel model) {
+        public IActionResult AddStudyGroup(StudyGroupViewModel model)
+        {
+            
             var group = new StudyGroup()
             {
                 Name = model.Name,
